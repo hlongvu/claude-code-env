@@ -1,9 +1,9 @@
 {
-  "name": "claude-code-manager",
+  "name": "claude-code-env",
   "version": "1.0.0",
   "main": "dist/index.js",
   "bin": {
-    "ccm": "./dist/index.js"
+    "ccenv": "./dist/index.js"
   },
   "scripts": {
     "build": "tsc",
@@ -13,7 +13,7 @@
     "prepublish": "npm run build"
   },
   "keywords": ["claude", "ai", "cli", "provider", "anthropic"],
-  "author": "",
+  "author": "hlongvu@gmail.com",
   "license": "ISC",
   "description": "CLI tool to switch AI providers for Claude Code",
   "devDependencies": {

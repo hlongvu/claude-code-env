@@ -1,4 +1,4 @@
-# Claude Code Manager (ccm)
+# Claude Code Environment Manager (ccenv)
 
 A command-line tool to easily switch between different AI providers for Claude Code by managing the `~/.claude/settings.json` configuration.
 
@@ -17,7 +17,7 @@ A command-line tool to easily switch between different AI providers for Claude C
 ```bash
 # Clone the repository
 git clone <your-repo-url>
-cd claude-code-manager
+cd claude-code-env
 
 # Install dependencies
 npm install
@@ -25,14 +25,14 @@ npm install
 # Build the project
 npm run build
 
-# Link globally to use 'ccm' command
+# Link globally to use 'ccenv' command
 npm link
 ```
 
 ### Global Installation (After Publishing)
 
 ```bash
-npm install -g claude-code-manager
+npm install -g claude-code-env
 ```
 
 ## Configuration
@@ -49,14 +49,14 @@ export DEEPSEEK_AUTH_TOKEN="your_actual_deepseek_api_token"
 export KIMI_AUTH_TOKEN="your_actual_kimi_api_token"
 export GLM_AUTH_TOKEN="your_actual_glm_api_token"
 
-# Then run ccm
-ccm deepseek
+# Then run ccenv
+ccenv deepseek
 ```
 
 Or set them inline:
 
 ```bash
-DEEPSEEK_AUTH_TOKEN="your_token" ccm deepseek
+DEEPSEEK_AUTH_TOKEN="your_token" ccenv deepseek
 ```
 
 ### 2. Configuration File (Fallback)
@@ -91,28 +91,28 @@ npm run build
 
 ```bash
 # Show help
-ccm help
+ccenv help
 
 # Switch to a provider
-ccm deepseek      # Switch to DeepSeek
-ccm glm           # Switch to GLM-4.6
-ccm kimi          # Switch to Kimi
-ccm qwen          # Switch to Alibaba Qwen
-ccm minimax       # Switch to MiniMax
-ccm longcat       # Switch to LongCat
+ccenv deepseek      # Switch to DeepSeek
+ccenv glm           # Switch to GLM-4.6
+ccenv kimi          # Switch to Kimi
+ccenv qwen          # Switch to Alibaba Qwen
+ccenv minimax       # Switch to MiniMax
+ccenv longcat       # Switch to LongCat
 
 # Use PPINFRA proxy
-ccm pp kimi       # Switch to PPINFRA Kimi
-ccm pp deepseek   # Switch to PPINFRA DeepSeek
-ccm pp glm        # Switch to PPINFRA GLM
-ccm pp qwen       # Switch to PPINFRA Qwen
-ccm pp minimax    # Switch to PPINFRA MiniMax
+ccenv pp kimi       # Switch to PPINFRA Kimi
+ccenv pp deepseek   # Switch to PPINFRA DeepSeek
+ccenv pp glm        # Switch to PPINFRA GLM
+ccenv pp qwen       # Switch to PPINFRA Qwen
+ccenv pp minimax    # Switch to PPINFRA MiniMax
 
 # Clear configuration
-ccm clear         # Clear all environment variables
+ccenv clear         # Clear all environment variables
 
 # Dynamic providers (any provider not in base.json)
-ZAI_AUTH_TOKEN="your_token" ZAI_BASE_URL="https://api.z.ai/api/anthropic" ccm zai
+ZAI_AUTH_TOKEN="your_token" ZAI_BASE_URL="https://api.z.ai/api/anthropic" ccenv zai
 ```
 
 ### Dynamic Provider Support
@@ -123,14 +123,14 @@ You can use **any provider** not defined in base.json by setting environment var
 # Minimum required variables
 PROVIDER_AUTH_TOKEN="your_token" \
 PROVIDER_BASE_URL="https://api.provider.com/anthropic" \
-ccm provider
+ccenv provider
 
 # With optional model configuration
 PROVIDER_AUTH_TOKEN="your_token" \
 PROVIDER_BASE_URL="https://api.provider.com/anthropic" \
 PROVIDER_MODEL="model-name" \
 PROVIDER_SMALL_FAST_MODEL="fast-model" \
-ccm provider
+ccenv provider
 ```
 
 **Example with ZAI:**
@@ -138,7 +138,7 @@ ccm provider
 ZAI_AUTH_TOKEN="your_zai_token" \
 ZAI_BASE_URL="https://api.z.ai/api/anthropic" \
 ZAI_MODEL="claude-sonnet-4-5" \
-ccm zai
+ccenv zai
 ```
 
 This allows you to use any Anthropic-compatible API provider without modifying the code.
@@ -147,19 +147,19 @@ This allows you to use any Anthropic-compatible API provider without modifying t
 
 ```bash
 # Switch to DeepSeek provider
-ccm deepseek
+ccenv deepseek
 
 # Launch Claude Code
 # Claude Code will now use DeepSeek API
 
 # Switch to PPINFRA Kimi
-ccm pp kimi
+ccenv pp kimi
 
 # Relaunch Claude Code
 # Claude Code will now use PPINFRA with Kimi model
 
 # Clear configuration when done
-ccm clear
+ccenv clear
 ```
 
 ## Supported Providers
@@ -168,12 +168,12 @@ ccm clear
 
 | Provider | Command | Base URL | Default Model |
 |----------|---------|----------|---------------|
-| DeepSeek | `ccm deepseek` | https://api.deepseek.com/anthropic | deepseek-chat |
-| Kimi | `ccm kimi` | https://api.moonshot.cn/anthropic | kimi-k2-turbo-preview |
-| GLM | `ccm glm` | https://open.bigmodel.cn/api/anthropic | glm-4.6 |
-| Qwen | `ccm qwen` | https://dashscope.aliyuncs.com/compatible-mode/anthropic | qwen3-max |
-| MiniMax | `ccm minimax` | https://api.minimax.io/anthropic | MiniMax-M2 |
-| LongCat | `ccm longcat` | https://api.longcat.chat/anthropic | LongCat-Flash-Thinking |
+| DeepSeek | `ccenv deepseek` | https://api.deepseek.com/anthropic | deepseek-chat |
+| Kimi | `ccenv kimi` | https://api.moonshot.cn/anthropic | kimi-k2-turbo-preview |
+| GLM | `ccenv glm` | https://open.bigmodel.cn/api/anthropic | glm-4.6 |
+| Qwen | `ccenv qwen` | https://dashscope.aliyuncs.com/compatible-mode/anthropic | qwen3-max |
+| MiniMax | `ccenv minimax` | https://api.minimax.io/anthropic | MiniMax-M2 |
+| LongCat | `ccenv longcat` | https://api.longcat.chat/anthropic | LongCat-Flash-Thinking |
 
 ### PPINFRA Providers
 
@@ -181,16 +181,16 @@ All PPINFRA providers use `https://api.ppinfra.com/anthropic` as the base URL.
 
 | Command | Model |
 |---------|-------|
-| `ccm pp deepseek` | deepseek/deepseek-v3.2-exp |
-| `ccm pp kimi` | kimi-k2-turbo-preview |
-| `ccm pp glm` | zai-org/glm-4.6 |
-| `ccm pp qwen` | qwen3-next-80b-a3b-thinking |
-| `ccm pp minimax` | minimax/minimax-m2 |
+| `ccenv pp deepseek` | deepseek/deepseek-v3.2-exp |
+| `ccenv pp kimi` | kimi-k2-turbo-preview |
+| `ccenv pp glm` | zai-org/glm-4.6 |
+| `ccenv pp qwen` | qwen3-next-80b-a3b-thinking |
+| `ccenv pp minimax` | minimax/minimax-m2 |
 
 ## How It Works
 
 1. The tool reads provider configurations from `src/base.json`
-2. When you run a command (e.g., `ccm deepseek`), it:
+2. When you run a command (e.g., `ccenv deepseek`), it:
    - Reads the current `~/.claude/settings.json`
    - Converts provider-specific environment variables to Anthropic format:
      - `DEEPSEEK_AUTH_TOKEN` → `ANTHROPIC_AUTH_TOKEN`
@@ -236,7 +236,7 @@ node dist/index.js help
 ## Project Structure
 
 ```
-claude-code-manager/
+claude-code-env/
 ├── src/
 │   ├── index.ts        # Main CLI implementation
 │   └── base.json       # Provider configurations
@@ -279,7 +279,7 @@ The tool reads the following environment variables (provider-specific):
 
 ## Troubleshooting
 
-### Command not found: ccm
+### Command not found: ccenv
 
 Run `npm link` again in the project directory.
 
