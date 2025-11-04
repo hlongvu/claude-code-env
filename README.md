@@ -110,7 +110,38 @@ ccm pp minimax    # Switch to PPINFRA MiniMax
 
 # Clear configuration
 ccm clear         # Clear all environment variables
+
+# Dynamic providers (any provider not in base.json)
+ZAI_AUTH_TOKEN="your_token" ZAI_BASE_URL="https://api.z.ai/api/anthropic" ccm zai
 ```
+
+### Dynamic Provider Support
+
+You can use **any provider** not defined in base.json by setting environment variables:
+
+```bash
+# Minimum required variables
+PROVIDER_AUTH_TOKEN="your_token" \
+PROVIDER_BASE_URL="https://api.provider.com/anthropic" \
+ccm provider
+
+# With optional model configuration
+PROVIDER_AUTH_TOKEN="your_token" \
+PROVIDER_BASE_URL="https://api.provider.com/anthropic" \
+PROVIDER_MODEL="model-name" \
+PROVIDER_SMALL_FAST_MODEL="fast-model" \
+ccm provider
+```
+
+**Example with ZAI:**
+```bash
+ZAI_AUTH_TOKEN="your_zai_token" \
+ZAI_BASE_URL="https://api.z.ai/api/anthropic" \
+ZAI_MODEL="claude-sonnet-4-5" \
+ccm zai
+```
+
+This allows you to use any Anthropic-compatible API provider without modifying the code.
 
 ### Workflow Example
 

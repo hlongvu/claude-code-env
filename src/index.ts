@@ -66,14 +66,8 @@ function getConfigValue(envKey: string, fallbackValue: string): string {
 
 function switchProvider(provider: string, ppModel?: string): void {
   const settings = readSettings();
-  const config = (baseConfig as BaseConfig)[provider.toUpperCase()];
-
-  if (!config) {
-    console.error(`❌ Unknown provider: ${provider}`);
-    console.log('Available providers: deepseek, kimi, longcat, minimax, glm, qwen');
-    console.log('Usage: ccm pp <provider> - for PPINFRA providers');
-    process.exit(1);
-  }
+  const providerUpper = provider.toUpperCase();
+  const config = (baseConfig as BaseConfig)[providerUpper];
 
   // Initialize env if it doesn't exist
   if (!settings.env) {
@@ -103,19 +97,51 @@ function switchProvider(provider: string, ppModel?: string): void {
     env.ANTHROPIC_SMALL_FAST_MODEL = getConfigValue(`PPINFRA_${ppModel.toUpperCase()}_SMALL_FAST_MODEL`, modelConfig.SMALL_FAST_MODEL);
 
     console.log(`🔄 Switching to PPINFRA ${ppModel.toUpperCase()}...`);
-  } else {
-    // Regular provider
+  } else if (config) {
+    // Provider exists in base.json
     for (const [key, value] of Object.entries(config)) {
       if (typeof value === 'string') {
         // Read from process.env first, then fall back to base.json
         const configValue = getConfigValue(key, value);
 
         // Replace provider-specific prefix with ANTHROPIC
-        const envKey = key.replace(provider.toUpperCase() + '_', 'ANTHROPIC_');
+        const envKey = key.replace(providerUpper + '_', 'ANTHROPIC_');
         env[envKey] = configValue;
       }
     }
-    console.log(`🔄 Switching to ${provider.toUpperCase()}...`);
+    console.log(`🔄 Switching to ${providerUpper}...`);
+  } else {
+    // Dynamic provider not in base.json - read from environment variables
+    const authToken = process.env[`${providerUpper}_AUTH_TOKEN`];
+    const baseUrl = process.env[`${providerUpper}_BASE_URL`];
+    const model = process.env[`${providerUpper}_MODEL`];
+    const smallFastModel = process.env[`${providerUpper}_SMALL_FAST_MODEL`];
+
+    if (!authToken || !baseUrl) {
+      console.error(`❌ Provider '${provider}' not found in base.json`);
+      console.error(`Please set environment variables:`);
+      console.error(`  ${providerUpper}_AUTH_TOKEN (required)`);
+      console.error(`  ${providerUpper}_BASE_URL (required)`);
+      console.error(`  ${providerUpper}_MODEL (optional)`);
+      console.error(`  ${providerUpper}_SMALL_FAST_MODEL (optional)`);
+      console.log('');
+      console.log('Available providers in base.json: deepseek, kimi, longcat, minimax, glm, qwen');
+      console.log('Usage: ccm pp <provider> - for PPINFRA providers');
+      process.exit(1);
+    }
+
+    env.ANTHROPIC_AUTH_TOKEN = authToken;
+    env.ANTHROPIC_BASE_URL = baseUrl;
+
+    if (model) {
+      env.ANTHROPIC_MODEL = model;
+    }
+
+    if (smallFastModel) {
+      env.ANTHROPIC_SMALL_FAST_MODEL = smallFastModel;
+    }
+
+    console.log(`🔄 Switching to ${providerUpper} (dynamic provider from environment)...`);
   }
 
   settings.env = env;
@@ -160,13 +186,21 @@ PPINFRA Providers:
   ccm pp qwen           PPINFRA Qwen
   ccm pp minimax        PPINFRA MiniMax
 
+Dynamic Providers:
+  Any provider not in base.json can be used via environment variables:
+  PROVIDER_AUTH_TOKEN="token" PROVIDER_BASE_URL="url" ccm provider
+
 Examples:
   ccm deepseek          # Switch to DeepSeek
   ccm glm               # Switch to GLM-4.6
   ccm pp kimi           # Switch to PPINFRA Kimi
   ccm clear             # Clear configuration
 
+  # Dynamic provider (ZAI example)
+  ZAI_AUTH_TOKEN="token" ZAI_BASE_URL="https://api.z.ai/api/anthropic" ccm zai
+
 Note: Update your API tokens in ${path.join(__dirname, 'base.json')}
+      or use environment variables for dynamic providers
 `);
 }
 
