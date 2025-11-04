@@ -1,0 +1,62 @@
+{
+  "DEEPSEEK": {
+    "DEEPSEEK_AUTH_TOKEN": "your_deepseek_api_token",
+    "DEEPSEEK_BASE_URL": "https://api.deepseek.com/anthropic",
+    "DEEPSEEK_MODEL": "deepseek-chat",
+    "DEEPSEEK_SMALL_FAST_MODEL": "deepseek-chat"
+  },
+  "KIMI": {
+    "KIMI_AUTH_TOKEN": "your_kimi_api_token",
+    "KIMI_BASE_URL": "https://api.moonshot.cn/anthropic",
+    "KIMI_MODEL": "kimi-k2-turbo-preview",
+    "KIMI_SMALL_FAST_MODEL": "kimi-k2-turbo-preview"
+  },
+  "LONGCAT": {
+    "LONGCAT_AUTH_TOKEN": "your_longcat_api_token",
+    "LONGCAT_BASE_URL": "https://api.longcat.chat/anthropic",
+    "LONGCAT_MODEL": "LongCat-Flash-Thinking",
+    "LONGCAT_SMALL_FAST_MODEL": "LongCat-Flash-Chat"
+  },
+  "MINIMAX": {
+    "MINIMAX_AUTH_TOKEN": "your_minimax_api_token",
+    "MINIMAX_BASE_URL": "https://api.minimax.io/anthropic",
+    "MINIMAX_MODEL": "MiniMax-M2",
+    "MINIMAX_SMALL_FAST_MODEL": "MiniMax-M2"
+  },
+  "GLM": {
+    "GLM_AUTH_TOKEN": "your_glm_api_token",
+    "GLM_BASE_URL": "https://open.bigmodel.cn/api/anthropic",
+    "GLM_MODEL": "glm-4.6",
+    "GLM_SMALL_FAST_MODEL": "glm-4.5-air"
+  },
+  "QWEN": {
+    "QWEN_AUTH_TOKEN": "your_qwen_api_token",
+    "QWEN_BASE_URL": "https://dashscope.aliyuncs.com/compatible-mode/anthropic",
+    "QWEN_MODEL": "qwen3-max",
+    "QWEN_SMALL_FAST_MODEL": "qwen3-next-80b-a3b-instruct"
+  },
+  "PPINFRA": {
+    "PPINFRA_BASE_URL": "https://api.ppinfra.com/anthropic",
+    "PPINFRA_AUTH_TOKEN": "your_ppinfra_api_token",
+    "DEEPSEEK": {
+      "MODEL": "deepseek/deepseek-v3.2-exp",
+      "SMALL_FAST_MODEL": "deepseek/deepseek-v3.2-exp"
+    },
+    "KIMI": {
+      "MODEL": "kimi-k2-turbo-preview",
+      "SMALL_FAST_MODEL": "kimi-k2-turbo-preview"
+    },
+    "GLM": {
+      "MODEL": "zai-org/glm-4.6",
+      "SMALL_FAST_MODEL": "zai-org/glm-4.6"
+    },
+    "QWEN": {
+      "MODEL": "qwen3-next-80b-a3b-thinking",
+      "SMALL_FAST_MODEL": "qwen3-next-80b-a3b-thinking"
+    },
+    "MINIMAX": {
+      "MODEL": "minimax/minimax-m2",
+      "SMALL_FAST_MODEL": "minimax/minimax-m2"
+    }
+  }
+}

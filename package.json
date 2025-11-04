@@ -1,0 +1,28 @@
+{
+  "name": "claude-code-manager",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "bin": {
+    "ccm": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepublish": "npm run build"
+  },
+  "keywords": ["claude", "ai", "cli", "provider", "anthropic"],
+  "author": "",
+  "license": "ISC",
+  "description": "CLI tool to switch AI providers for Claude Code",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "files": [
+    "dist/**/*",
+    "README.md"
+  ]
+}
