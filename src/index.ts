@@ -90,15 +90,17 @@ function switchProvider(provider: string, ppModel?: string): void {
       process.exit(1);
     }
 
+    console.log(`🔄 Switching to PPINFRA ${ppModel.toUpperCase()}...`);
+
     // Read from process.env first, then fall back to base.json
     env.ANTHROPIC_BASE_URL = getConfigValue('PPINFRA_BASE_URL', ppConfig.PPINFRA_BASE_URL as string);
     env.ANTHROPIC_AUTH_TOKEN = getConfigValue('PPINFRA_AUTH_TOKEN', ppConfig.PPINFRA_AUTH_TOKEN as string);
     env.ANTHROPIC_MODEL = getConfigValue(`PPINFRA_${ppModel.toUpperCase()}_MODEL`, modelConfig.MODEL);
     env.ANTHROPIC_SMALL_FAST_MODEL = getConfigValue(`PPINFRA_${ppModel.toUpperCase()}_SMALL_FAST_MODEL`, modelConfig.SMALL_FAST_MODEL);
-
-    console.log(`🔄 Switching to PPINFRA ${ppModel.toUpperCase()}...`);
   } else if (config) {
     // Provider exists in base.json
+    console.log(`🔄 Switching to ${providerUpper}...`);
+
     for (const [key, value] of Object.entries(config)) {
       if (typeof value === 'string') {
         // Read from process.env first, then fall back to base.json
@@ -109,7 +111,6 @@ function switchProvider(provider: string, ppModel?: string): void {
         env[envKey] = configValue;
       }
     }
-    console.log(`🔄 Switching to ${providerUpper}...`);
   } else {
     // Dynamic provider not in base.json - read from environment variables
     const authToken = process.env[`${providerUpper}_AUTH_TOKEN`];
@@ -142,6 +143,35 @@ function switchProvider(provider: string, ppModel?: string): void {
     }
 
     console.log(`🔄 Switching to ${providerUpper} (dynamic provider from environment)...`);
+  }
+
+  // Validate that the auth token is not empty
+  const authToken = env.ANTHROPIC_AUTH_TOKEN;
+  if (!authToken || authToken.trim() === '') {
+    console.error('');
+    console.error('❌ Error: Authentication token is empty!');
+    console.error('');
+    console.error('Please set your auth token using one of these methods:');
+    console.error('');
+
+    if (ppModel) {
+      // PPINFRA provider
+      console.error(`1. Set environment variable:`);
+      console.error(`   export PPINFRA_AUTH_TOKEN="your_token_here"`);
+      console.error('');
+      console.error(`2. Edit base.json and set PPINFRA_AUTH_TOKEN`);
+      console.error(`   File location: ${path.join(__dirname, 'base.json')}`);
+    } else if (config) {
+      // Provider from base.json
+      console.error(`1. Set environment variable:`);
+      console.error(`   export ${providerUpper}_AUTH_TOKEN="your_token_here"`);
+    } else {
+      // Dynamic provider
+      console.error(`1. Set environment variable:`);
+      console.error(`   export ${providerUpper}_AUTH_TOKEN="your_token_here"`);
+    }
+    console.error('');
+    process.exit(1);
   }
 
   settings.env = env;
